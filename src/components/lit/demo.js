@@ -1,7 +1,8 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, css } from 'lit';
 import { log, subscribe } from '../../lib/lifecycle';
 
 class Child extends LitElement {
+  static styles = css`button { font: inherit; cursor: pointer; margin-bottom: 6px; padding: 5px 13px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }`;
   static properties = { step: {}, count: { state: true } };
   constructor() { super(); this.step = 1; this.count = 0; log('Lit', 'init', 'constructor'); }
   connectedCallback() { super.connectedCallback(); this.stop = subscribe('Lit'); }

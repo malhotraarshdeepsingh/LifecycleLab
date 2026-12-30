@@ -1,0 +1,56 @@
+<section class="xp">
+  <h2>What happens when you click the count?</h2>
+  <p>Pick a framework and play the steps. This is a simplified model; the live cards show the real hooks.</p>
+  <div class="tabs"></div>
+  <div class="bar"><button class="play">▶ Play</button><button class="next">Next step</button></div>
+  <ol class="flow"></ol>
+  <p class="say" aria-live="polite"></p>
+  <pre><code></code></pre>
+  <h3>What does each one redo?</h3>
+  <div class="scroll"><table></table></div>
+</section>
+
+<script>
+  const units = ['Component function', 'Render / template', 'Virtual DOM diff', 'DOM write'];
+  // [code, redone units, steps as "title|detail"]
+  const data: Record<string, [string, number[], string[]]> = {
+    React: ['setCount(count + step)', [1,1,1,1], ['setState|An update is queued. count does not change in the current render.', 'Re-render|Your component function runs again, top to bottom.', 'Diff|The new element tree is compared with the previous one.', 'Commit|Only the changed text is written to the DOM.', 'Effects|useEffect runs for dependencies that changed.']],
+    Vue: ['count.value += props.step', [0,1,1,1], ['Set|The ref notices the write.', 'Schedule|The component’s render effect is queued and batched.', 'Render + diff|The compiled render function runs; hints let it skip static nodes.', 'Patch|The changed text is written.', 'Hook|onUpdated runs.']],
+    Svelte: ['count += step', [0,0,0,1], ['Set|The compiled code writes to a signal.', 'Mark|Effects that read count are marked and batched.', 'DOM write|The effect for that text updates it directly.', '$effect|Your effects that read count run.']],
+    Solid: ['setCount(count() + props.step)', [0,0,0,1], ['Set|The signal stores the new value.', 'Notify|Only subscribers of count run. The component does not.', 'DOM write|The bound text node is updated.', 'Effect|createEffect runs.']],
+    Preact: ['setCount(count + step)', [1,1,1,1], ['setState|The component is queued.', 'Re-render|The function runs again.', 'Diff|New virtual nodes are compared with the old ones.', 'Patch|The DOM text changes.', 'Effects|useEffect runs after the browser paints.']],
+    Alpine: ['count += step', [0,0,0,1], ['Set|A reactive proxy notices the write.', 'Queue|Directives that read count are queued.', 'Evaluate|The x-text expression is evaluated again.', 'DOM write|textContent is replaced; $watch callbacks run.']],
+    Lit: ['this.count += this.step', [0,1,0,1], ['Setter|The reactive property requests an update.', 'Batch|Changes wait for a microtask.', 'render()|The template function runs again.', 'Parts|Only the expressions whose values changed are written.', 'Hook|updated() runs.']],
+    Angular: ['this.count += this.step', [0,1,0,1], ['Event|A template listener runs your method.', 'Mark dirty|Angular schedules change detection.', 'Check|Template bindings are compared with their last values.', 'DOM write|Changed bindings are written.']],
+    Astro: ['this.count += this.step; this.draw()', [0,0,0,1], ['Set|A plain field changes. Nothing watches it.', 'Call draw()|You trigger the update yourself.', 'DOM write|Your code replaces textContent.']],
+  };
+  const root = document.querySelector('.xp')!;
+  const q = (s: string) => root.querySelector<HTMLElement>(s)!;
+  let name = 'React', at = 0, timer = 0;
+
+  function draw() {
+    const [code, , steps] = data[name];
+    q('.flow').innerHTML = steps.map((s, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}">${s.split('|')[0]}</li>`).join('');
+    q('.say').textContent = steps[at].split('|')[1];
+    q('code').textContent = code;
+    root.querySelectorAll('.tabs button, tbody tr').forEach((el) => el.classList.toggle('sel', (el as HTMLElement).dataset.n === name));
+  }
+  const stop = () => { clearInterval(timer); timer = 0; q('.play').textContent = '▶ Play'; };
+  const next = () => { at = (at + 1) % data[name][2].length; draw(); };
+
+  q('table').innerHTML = `<thead><tr><th>Framework</th>${units.map((u) => `<th>${u}</th>`).join('')}</tr></thead><tbody>${Object.entries(data)
+    .map(([n, d]) => `<tr data-n="${n}"><th>${n}</th>${d[1].map((v) => `<td class="${v ? 'yes' : ''}">${v ? 'Runs' : 'Skipped'}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  for (const n of Object.keys(data)) {
+    const b = document.createElement('button');
+    b.textContent = b.dataset.n = n;
+    b.onclick = () => { stop(); name = n; at = 0; draw(); };
+    q('.tabs').append(b);
+  }
+  q('.next').onclick = () => { stop(); next(); };
+  q('.play').onclick = () => {
+    if (timer) return stop();
+    q('.play').textContent = 'Pause';
+    timer = window.setInterval(next, 1600);
+  };
+  draw();
+</script>
