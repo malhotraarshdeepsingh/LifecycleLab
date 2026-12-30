@@ -18,3 +18,10 @@ Needs Node 22.12+.
 Astro components themselves run only on the server, so the Astro demo uses a plain custom element.
 Lit has no official Astro integration for this version, so it loads through a script tag.
 Solid is pinned to 1.x.
+
+## Benchmarks
+
+    npx playwright install chromium
+    npm run bench
+
+Then restart `npm run dev`. Close other apps first for steadier numbers.

@@ -13,6 +13,7 @@ export default defineConfig({
     preact({ include: ['**/preact/*'] }),
     solid({ include: ['**/solid/*'] }),
     vue(), svelte(), angular(),
-    alpine({ entrypoint: '/src/components/alpine/setup.js' }),
+    // the benchmark build loads Alpine on its own page only
+    ...(process.env.BENCH ? [] : [alpine({ entrypoint: '/src/components/alpine/setup.js' })]),
   ],
 });

@@ -1,0 +1,125 @@
+{
+ "runs": 5,
+ "env": "Chromium 159.0.8154.112, linux, 4x CPU slowdown, simulated 1.6 Mbps / 100 ms network, measured 2026-12-29",
+ "metrics": {
+  "load": "Load (ms)",
+  "fcp": "FCP (ms)",
+  "lcp": "LCP (ms)",
+  "tti": "Interactive (ms)",
+  "js": "JS gzip (KB)",
+  "memory": "JS heap (MB)",
+  "update": "DOM update (ms)",
+  "cpu": "CPU time (ms)",
+  "hydration": "Hydration (ms)"
+ },
+ "results": [
+  {
+   "name": "React",
+   "load": 299.5,
+   "fcp": 252,
+   "lcp": 252,
+   "tti": 1074.3,
+   "update": 1,
+   "js": 69.77,
+   "memory": 1.99,
+   "cpu": 856.99,
+   "hydration": 840.8
+  },
+  {
+   "name": "Vue",
+   "load": 309.3,
+   "fcp": 272,
+   "lcp": 272,
+   "tti": 930.4,
+   "update": 0.1,
+   "js": 31.53,
+   "memory": 1.57,
+   "cpu": 717.23,
+   "hydration": 654.4
+  },
+  {
+   "name": "Svelte",
+   "load": 337.1,
+   "fcp": 292,
+   "lcp": 292,
+   "tti": 810.5,
+   "update": 0.1,
+   "js": 16.53,
+   "memory": 1.47,
+   "cpu": 687.45,
+   "hydration": 514.1
+  },
+  {
+   "name": "Solid",
+   "load": 285.1,
+   "fcp": 264,
+   "lcp": 264,
+   "tti": 726.3,
+   "update": 0,
+   "js": 11.01,
+   "memory": 1.38,
+   "cpu": 605.97,
+   "hydration": 464.3
+  },
+  {
+   "name": "Preact",
+   "load": 311.6,
+   "fcp": 244,
+   "lcp": 244,
+   "tti": 695.7,
+   "update": 0,
+   "js": 9.8,
+   "memory": 1.37,
+   "cpu": 539.62,
+   "hydration": 448.8
+  },
+  {
+   "name": "Alpine",
+   "load": 558.6,
+   "fcp": 236,
+   "lcp": 236,
+   "tti": 666.8,
+   "update": 0.2,
+   "js": 18.59,
+   "memory": 1.49,
+   "cpu": 501.22,
+   "hydration": null
+  },
+  {
+   "name": "Lit",
+   "load": 513,
+   "fcp": 252,
+   "lcp": 252,
+   "tti": 658.4,
+   "update": 0,
+   "js": 6.29,
+   "memory": 1.35,
+   "cpu": 520.05,
+   "hydration": null
+  },
+  {
+   "name": "Angular",
+   "load": 340.8,
+   "fcp": 276,
+   "lcp": 276,
+   "tti": 1068.9,
+   "update": 4.4,
+   "js": 55.14,
+   "memory": 2,
+   "cpu": 1070.34,
+   "hydration": 784.9
+  },
+  {
+   "name": "Astro",
+   "load": 487.9,
+   "fcp": 284,
+   "lcp": 284,
+   "tti": 627.4,
+   "update": 0,
+   "js": 0.78,
+   "memory": 1.21,
+   "cpu": 509.26,
+   "hydration": null
+  }
+ ]
+}

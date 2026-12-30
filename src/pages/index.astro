@@ -1,4 +1,6 @@
 ---
+import Lifecycle from '../components/Lifecycle.astro';
+import Performance from '../components/Performance.astro';
 import Architecture from '../components/Architecture.astro';
 import Explainer from '../components/Explainer.astro';
 import ReactDemo from '../components/react/Demo.jsx';
@@ -32,6 +34,8 @@ const phases = ['init','mount','update','unmount'];
   <p>Click the count, change the prop, then unmount. The highlighted phases show which hooks fired. Live subscriptions: <b id="live">0</b></p></header>
   <Explainer />
   <Architecture />
+  <Lifecycle />
+  <Performance />
   <h2>Try it live</h2>
   <main>
     {info.map(([name, how, pro, con, use], i) => (
@@ -105,7 +109,7 @@ const phases = ['init','mount','update','unmount'];
   .scroll { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; min-width: 560px; }
   th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
-  td { opacity: .6; } td.yes { opacity: 1; color: var(--update); font-weight: 700; }
+  .xp td { opacity: .6; } .xp td.yes { opacity: 1; color: var(--update); font-weight: 700; }
   tr.sel { background: color-mix(in srgb, var(--accent) 15%, transparent); }
   main ol { display: flex; list-style: none; padding: 0; gap: 4px; }
   main ol li { flex: 1; text-align: center; border-bottom: 5px solid var(--line); font-size: 13px; border-radius: 4px; }

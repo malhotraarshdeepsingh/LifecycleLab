@@ -1,0 +1,29 @@
+---
+import r from '../data/results.json';
+const keys = Object.keys(r.metrics);
+---
+<section class="perf">
+  <h2>Performance: measured</h2>
+  {r.results.length === 0 ? <p>No results yet. Run <code>npm run bench</code>.</p> : <>
+    <p>Median of {r.runs} runs, one small component per page. {r.env}. Lower is better.</p>
+    <label>Metric <select>{keys.map((k) => <option value={k}>{r.metrics[k as keyof typeof r.metrics]}</option>)}</select></label>
+    <div class="bars"></div>
+    <div class="scroll"><table><tr><th>Framework</th>{Object.values(r.metrics).map((m) => <th>{m}</th>)}</tr>
+      {r.results.map((x: any) => <tr><th>{x.name}</th>{keys.map((k) => <td>{x[k] ?? 'n/a'}</td>)}</tr>)}</table></div>
+    <p><small>These are lab numbers for a tiny component, not a ranking for real apps. Time to interactive is the first successful click, not the Lighthouse metric. Hydration is first paint to that click (includes JS download), only for server-rendered islands. CPU is main-thread task time. Load times are not like for like: islands fetch their JavaScript after the load event. DOM update values under about 0.2 ms are at the timer’s limit.</small></p>
+  </>}
+  <script type="application/json" set:html={JSON.stringify(r)} />
+</section>
+
+<script>
+  const root = document.querySelector('.perf')!;
+  const r = JSON.parse(root.querySelector('script')!.textContent!);
+  const select = root.querySelector('select');
+  function draw() {
+    const k = select!.value;
+    const max = Math.max(...r.results.map((x: any) => x[k] ?? 0)) || 1;
+    root.querySelector('.bars')!.innerHTML = [...r.results].sort((a, b) => (a[k] ?? Infinity) - (b[k] ?? Infinity))
+      .map((x) => `<div style="display:flex;gap:8px;margin:4px 0"><b style="width:5rem">${x.name}</b><span style="flex:1"><span style="display:block;height:1.2rem;border-radius:4px;background:var(--accent);width:${((x[k] ?? 0) / max) * 100}%"></span></span><span style="width:5rem">${x[k] ?? 'n/a'}</span></div>`).join('');
+  }
+  if (select) { select.onchange = draw; draw(); }
+</script>

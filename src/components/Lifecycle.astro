@@ -1,0 +1,75 @@
+---
+import react from './react/Demo.jsx?raw';
+import preact from './preact/Demo.jsx?raw';
+import solid from './solid/Demo.jsx?raw';
+import vue from './vue/Child.vue?raw';
+import svelte from './svelte/Child.svelte?raw';
+import alpine from './alpine/setup.js?raw';
+import lit from './lit/demo.js?raw';
+import angular from './angular/Demo.component.ts?raw';
+import astro from './astro/Demo.astro?raw';
+
+const stages = ['Initialize','Mount','Render','State update','Side effect','Cleanup','Unmount'];
+// stages|…  then timeline: mount / update / unmount, "*" marks effect lifecycle
+const raw: Record<string, [string, string, string]> = {
+  React: ['Function call, useState|Commit, then effects|Function returns JSX|Re-render|useEffect|Effect cleanup|Removed; cleanups run', 'useState init,render,DOM commit,*effect setup / render,DOM commit,*cleanup (old),*effect setup / *effect cleanup,DOM removed', react],
+  Vue: ['setup|onMounted|Render function|Reactive re-render|watch / watchEffect|onWatcherCleanup|onUnmounted', 'setup,*watchEffect first run,render,onMounted / *watcher cleanup,*watchEffect,patch,onUpdated / *watcher cleanup,DOM removed,onUnmounted', vue],
+  Svelte: ['Script body|onMount|Compiled template|Fine-grained update|$effect|Effect teardown|onDestroy', 'script,DOM created,*$effect,onMount / DOM write,*teardown (old),*$effect / *teardown,onDestroy,DOM removed', svelte],
+  Solid: ['Body runs once|onMount|JSX creates real DOM|Signal subscribers|createEffect|onCleanup|Owner disposed', 'body,DOM created,*createEffect,onMount / DOM write,*onCleanup (old),*createEffect / *onCleanup,DOM removed', solid],
+  Preact: ['Function call, useState|Commit, then effects|Function returns JSX|Re-render|useEffect|Effect cleanup|Removed; cleanups run', 'useState init,render,DOM commit,*effect setup / render,DOM commit,*cleanup (old),*effect setup / *effect cleanup,DOM removed', preact],
+  Alpine: ['init()|Directives bound|Directive evaluation|Proxy triggers directives|x-effect / $watch|destroy()|Element removed', 'init(),*$watch registered,directives,$nextTick / DOM write,*$watch callback / destroy(),*watchers released,DOM removed', alpine],
+  Lit: ['constructor|connectedCallback, firstUpdated|render()|requestUpdate, updated|updated or controllers|disconnectedCallback|disconnectedCallback', 'constructor,connectedCallback,render(),firstUpdated,updated / willUpdate,render(),updated / disconnectedCallback', lit],
+  Angular: ['constructor, ngOnInit|ngAfterViewInit|Template instructions|Change detection|effect()|onCleanup, DestroyRef|ngOnDestroy', 'constructor,ngOnInit,template,*effect(),ngAfterViewInit / ngOnChanges (inputs),*onCleanup (old),*effect(),template / ngOnDestroy,*effect destroyed,DOM removed', angular],
+  Astro: ['constructor|connectedCallback|draw() by hand|Manual DOM write|Your own code|disconnectedCallback|element.remove()', 'constructor,connectedCallback,draw() / assign field,draw() / disconnectedCallback', astro],
+};
+const data = Object.fromEntries(Object.entries(raw).map(([n, [s, t, code]]) => [n, { s: s.split('|'), t: t.split(' / ').map((p) => p.split(',')), code }]));
+---
+<section class="lc">
+  <h2>Lifecycle comparison</h2>
+  <p>The <b>component lifecycle</b> is create, mount, update, destroy. An <b>effect lifecycle</b> (orange) is set up, clean up, run again, and can repeat many times while the component stays mounted.</p>
+  <label>Left <select></select></label> <label>Right <select></select></label>
+  <div class="scroll"><table></table></div>
+  <h3>Timeline</h3>
+  <label>Scrub <input type="range" min="0" value="0" /></label> <b class="at"></b>
+  <div class="two times"></div>
+  <p><small>Simplified typical order; the demos do not use every API listed.</small></p>
+  <h3>Code side by side</h3>
+  <div class="two codes"></div>
+  <script type="application/json" set:html={JSON.stringify({ stages, data }).replace(/</g, '\\u003c')} />
+</section>
+
+<script>
+  const root = document.querySelector('.lc')!;
+  const { stages, data } = JSON.parse(root.querySelector('script')!.textContent!);
+  const selects = [...root.querySelectorAll('select')];
+  const range = root.querySelector('input')!;
+  const phases = ['Mount', 'Update', 'Unmount'];
+  const el = (s: string) => root.querySelector(s)!;
+  selects.forEach((s, i) => { Object.keys(data).forEach((n) => s.add(new Option(n))); s.value = i ? 'Vue' : 'React'; s.onchange = () => { range.value = '0'; draw(); }; });
+  function draw() {
+    const names = selects.map((s) => s.value);
+    el('table').innerHTML = `<tr><th>Stage</th>${names.map((n) => `<th>${n}</th>`).join('')}</tr>` + stages.map((st: string, k: number) => `<tr><th>${st}</th>${names.map((n) => `<td>${data[n].s[k]}</td>`).join('')}</tr>`).join('');
+    const flat = names.map((n) => data[n].t.flatMap((p: string[], i: number) => p.map((h) => ({ h, i }))));
+    range.max = String(Math.max(...flat.map((f) => f.length)) - 1);
+    const at = +range.value;
+    el('.at').textContent = `Step ${at + 1}`;
+    el('.times').innerHTML = names.map((n, c) => `<div><h4>${n}</h4>${flat[c].map((e: any, k: number) => `<div class="ev ${e.h[0] === '*' ? 'fx' : ''} ${k === at ? 'now' : ''} ${k > at ? 'later' : ''}"><small>${phases[e.i]}</small> ${e.h.replace('*', 'effect: ')}</div>`).join('')}</div>`).join('');
+    const codes = el('.codes');
+    codes.innerHTML = names.map((n) => `<div><h4>${n}</h4><pre><code></code></pre></div>`).join('');
+    codes.querySelectorAll('code').forEach((c, i) => (c.textContent = data[names[i]].code));
+  }
+  range.oninput = draw;
+  draw();
+</script>
+
+<style is:global>
+  .lc, .perf { margin: 1.5rem 0; }
+  select { font: inherit; padding: 4px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px,100%), 1fr)); gap: 1rem; }
+  .two > div { min-width: 0; }
+  .two pre { max-height: 26rem; overflow: auto; font-size: 12.5px; }
+  .ev { border-left: 5px solid var(--accent); padding: 3px 10px; margin: 3px 0; }
+  .ev.fx { border-color: var(--update); margin-left: 2rem; }
+  .ev.now { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .ev.later { opacity: .35; }
+</style>
