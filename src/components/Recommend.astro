@@ -1,0 +1,33 @@
+---
+const cases = [
+ ['Portfolio or content site','Astro','Content-first pages with little client JavaScript.'],
+ ['Large SaaS dashboard','React','Mature ecosystem and UI tooling.'],
+ ['Enterprise application','Angular','Structured architecture, integrated tooling.'],
+ ['Lightweight interactive app','Svelte','Compiled output and concise reactive code.'],
+ ['Real-time reactive UI','Solid','Fine-grained signal updates.'],
+ ['Enhancing server-rendered HTML','Alpine','Small interactions without a build step.'],
+ ['Cross-framework component library','Lit','Standard custom elements.'],
+];
+---
+<section class="rec">
+  <h2>Which one fits?</h2>
+  <div class="two">{cases.map(([t, f, why]) => <div><b>{t}</b><br />{f}: {why}</div>)}</div>
+  <h3>Recommendation helper</h3>
+  <p><label>Project <select data-q><option value="Astro">Mostly content</option><option value="React,Vue,Svelte">Interactive app</option><option value="Angular,React">Large business system</option><option value="Alpine,Astro">Existing server-rendered site</option><option value="Lit">Shared component library</option></select></label></p>
+  <p><label>Priority <select data-q><option value="React,Angular">Ecosystem and hiring</option><option value="Svelte,Vue,Alpine">Easy to learn</option><option value="Preact,Solid,Svelte,Lit,Astro">Small downloads</option></select></label></p>
+  <p><label>You already know <select data-q><option value="">Just HTML and JS</option><option value="React,Preact,Solid">JSX / React</option><option value="Vue,Svelte,Angular">HTML templates</option></select></label></p>
+  <p class="out" aria-live="polite"></p>
+</section>
+<script>
+  const root = document.querySelector('.rec')!;
+  const selects = [...root.querySelectorAll('select')];
+  const draw = () => {
+    const score: Record<string, number> = {};
+    // project type counts most, then priority, then familiarity
+    selects.forEach((s, i) => s.value.split(',').filter(Boolean).forEach((n) => (score[n] = (score[n] || 0) + [4, 2, 1][i])));
+    const top = Object.entries(score).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n]) => n);
+    root.querySelector('.out')!.textContent = `Worth trying, in order: ${top.join(', ')}. A starting point, not a verdict.`;
+  };
+  selects.forEach((s) => (s.onchange = draw));
+  draw();
+</script>

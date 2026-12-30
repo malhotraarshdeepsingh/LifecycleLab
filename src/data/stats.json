@@ -1,0 +1,122 @@
+{
+ "date": "2026-12-29",
+ "rows": [
+  {
+   "name": "React",
+   "version": "19.3.1",
+   "released": "2026-10-14",
+   "releases": 20,
+   "stars": null,
+   "contributors": null,
+   "prs": null,
+   "issues": null,
+   "downloads": null,
+   "growth": null,
+   "packages": 203132
+  },
+  {
+   "name": "Vue",
+   "version": "3.5.48",
+   "released": "2026-12-18",
+   "releases": 22,
+   "stars": null,
+   "contributors": null,
+   "prs": 439,
+   "issues": null,
+   "downloads": null,
+   "growth": null,
+   "packages": 60089
+  },
+  {
+   "name": "Svelte",
+   "version": "5.63.0",
+   "released": "2026-12-20",
+   "releases": 78,
+   "stars": null,
+   "contributors": null,
+   "prs": null,
+   "issues": null,
+   "downloads": null,
+   "growth": null,
+   "packages": 11397
+  },
+  {
+   "name": "Solid",
+   "version": "2.0.6",
+   "released": "2026-12-20",
+   "releases": 18,
+   "stars": null,
+   "contributors": null,
+   "prs": null,
+   "issues": null,
+   "downloads": null,
+   "growth": null,
+   "packages": 1448
+  },
+  {
+   "name": "Preact",
+   "version": "11.3.0",
+   "released": "2026-12-05",
+   "releases": 21,
+   "stars": null,
+   "contributors": null,
+   "prs": null,
+   "issues": null,
+   "downloads": null,
+   "growth": null,
+   "packages": 2583
+  },
+  {
+   "name": "Alpine",
+   "version": "3.17.6",
+   "released": "2026-12-01",
+   "releases": 20,
+   "stars": null,
+   "contributors": null,
+   "prs": null,
+   "issues": null,
+   "downloads": null,
+   "growth": null,
+   "packages": 339
+  },
+  {
+   "name": "Lit",
+   "version": "3.3.3",
+   "released": "2026-05-14",
+   "releases": 1,
+   "stars": null,
+   "contributors": null,
+   "prs": null,
+   "issues": null,
+   "downloads": null,
+   "growth": null,
+   "packages": 3252
+  },
+  {
+   "name": "Angular",
+   "version": "22.3.4",
+   "released": "2026-12-17",
+   "releases": 98,
+   "stars": null,
+   "contributors": null,
+   "prs": null,
+   "issues": null,
+   "downloads": null,
+   "growth": null,
+   "packages": 33850
+  },
+  {
+   "name": "Astro",
+   "version": "7.5.4",
+   "released": "2026-12-28",
+   "releases": 115,
+   "stars": null,
+   "contributors": null,
+   "prs": null,
+   "issues": null,
+   "downloads": null,
+   "growth": null,
+   "packages": 4427
+  }
+ ]
+}

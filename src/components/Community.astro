@@ -1,0 +1,11 @@
+---
+import s from '../data/stats.json';
+const cols = { version: 'Latest', released: 'Released', releases: 'Stable releases, 12 months', stars: 'GitHub stars', contributors: 'Contributors', issues: 'Open issues', prs: 'Open PRs', downloads: 'Weekly downloads', growth: 'Downloads vs a year ago (%)', packages: 'Tagged npm packages' };
+---
+<section class="com">
+  <h2>Community and adoption</h2>
+  <p>Fetched {s.date} from GitHub and npm. Refresh with <code>npm run stats</code>. <b>Popularity is not technical quality:</b> downloads include CI installs and indirect dependencies, and more open issues can simply mean more users.</p>
+  <div class="scroll"><table class="wide"><tr><th>Framework</th>{Object.values(cols).map((c) => <th>{c}</th>)}</tr>
+    {s.rows.map((r: any) => <tr><th>{r.name}</th>{Object.keys(cols).map((k) => <td>{r[k] == null ? 'n/a' : typeof r[k] === 'number' ? r[k].toLocaleString('en-US') : r[k]}</td>)}</tr>)}</table></div>
+  <p><small>Job demand is left out: it varies by country and I have no reliable source wired in. Check job boards for your region.</small></p>
+</section>

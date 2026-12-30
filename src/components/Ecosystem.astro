@@ -1,0 +1,20 @@
+---
+const names = ['React','Vue','Svelte','Solid','Preact','Alpine','Lit','Angular','Astro'];
+const L: Record<string, string> = { N: 'Native', O: 'Official', C: 'Community', E: 'External', A: 'Via compat', X: '—' };
+// one letter per framework, in the order of names
+const rows: [string, string][] = [
+ ['Tailwind','EEEEEEEEE'],['Bootstrap','EEEEEEEEE'],['UnoCSS','OOOOOEOEO'],
+ ['shadcn/ui','OCCCAXXCX'],['Material UI','OXXXAXXXX'],['Radix or a port','OCCCAXXCX'],
+ ['Redux','OEEEAEEEE'],['Zustand','NEEEAEEEE'],['Pinia','XOXXXXXXX'],['NgRx','XXXXXXXCX'],
+ ['Routing','COOOOCOON'],
+ ['TypeScript','OOOOOCOOO'],['Vitest','EEEEEEEOE'],['Jest','EEEEEEEEE'],['Playwright','EEEEEEEEE'],['Cypress component tests','OOOCCXCOX'],
+ ['Express / FastAPI / Django','EEEEEEEEE'],['Firebase bindings','COCCEEEOE'],['Supabase JS client','EEEEEEEEE'],
+ ['PostgreSQL / MongoDB (server only)','EEEEEEEEE'],['Vercel / Netlify / Cloudflare','EEEEEEEEE'],
+];
+---
+<section class="eco">
+  <h2>Ecosystem and integrations</h2>
+  <p><b>Native</b>: built for it. <b>Official</b>: maintained by the framework or tool team. <b>Community</b>: third-party binding or port. <b>External</b>: framework-agnostic, you wire it up. <b>—</b>: not designed for it. React’s router choices are not maintained by the React team.</p>
+  <div class="scroll"><table class="wide"><tr><th>Integration</th>{names.map((n) => <th>{n}</th>)}</tr>
+    {rows.map(([name, cells]) => <tr><th>{name}</th>{[...cells].map((c) => <td>{L[c]}</td>)}</tr>)}</table></div>
+</section>

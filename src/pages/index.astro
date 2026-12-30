@@ -1,4 +1,8 @@
 ---
+import Community from '../components/Community.astro';
+import Recommend from '../components/Recommend.astro';
+import Ecosystem from '../components/Ecosystem.astro';
+import Experience from '../components/Experience.astro';
 import Lifecycle from '../components/Lifecycle.astro';
 import Performance from '../components/Performance.astro';
 import Architecture from '../components/Architecture.astro';
@@ -36,6 +40,10 @@ const phases = ['init','mount','update','unmount'];
   <Architecture />
   <Lifecycle />
   <Performance />
+  <Experience />
+  <Ecosystem />
+  <Recommend />
+  <Community />
   <h2>Try it live</h2>
   <main>
     {info.map(([name, how, pro, con, use], i) => (
