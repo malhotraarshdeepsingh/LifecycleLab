@@ -1,0 +1,71 @@
+---
+const names = ['React','Vue','Svelte','Solid','Preact','Alpine','Lit','Angular','Astro'];
+const props = ['Rendering','Reactivity','Architecture','Compilation','DOM updates','SSR','Hydration','Routing','State management','TypeScript'];
+// one row per property, cells in the order of names, separated by |
+const rows = [
+ 'Virtual DOM|Virtual DOM with compiler hints|Compiler to direct DOM|Compiler to direct DOM|Virtual DOM|Existing HTML, direct DOM|Template parts, direct DOM|Compiled template instructions|Server HTML',
+ 'State and hooks|Proxies and refs|Runes (signals)|Signals|State and hooks; optional signals|Proxies and effects|Reactive properties|Signals and change detection|None built in on the client',
+ 'Components|Components|Components|Components|Components|Directives in HTML|Custom elements|Components and dependency injection|Components and islands',
+ 'JSX build step; optional React Compiler|SFC compiled at build; runtime compiler optional|Compile time|Compile time JSX|JSX build step|Runtime, in the browser|Runtime tagged templates|Ahead of time|Compile time',
+ 'Reconciliation|Reconciliation, skips static parts|Fine-grained|Fine-grained|Reconciliation|Per directive|Per changed expression|Per changed binding|Manual scripts',
+ 'Yes (react-dom/server)|Yes|Yes|Yes|Yes (preact-render-to-string)|No renderer of its own|Via @lit-labs/ssr|Yes (@angular/ssr)|Yes, core feature',
+ 'Full; selective with Suspense|Full; lazy strategies for async components|Full|Full; streaming with Suspense|Full|Not applicable|Elements upgrade; SSR hydration support|Full or incremental (@defer)|Partial (islands)',
+ 'React Router, TanStack Router, Next.js|Vue Router, Nuxt|SvelteKit|Solid Router, SolidStart|preact-iso, wouter|Server routes or a plugin|External router|Angular Router (official)|File-based, built in',
+ 'useState, context; Redux, Zustand, Jotai|reactive, provide/inject; Pinia|Runes and context; stores|Signals and stores; context|Hooks, context; signals|Alpine.store|Properties, controllers; context package|Services and signals; NgRx|URL and server data; Nano Stores for islands',
+ 'Strong, with TSX|Strong; vue-tsc for templates|Good; svelte-check|Strong, with TSX|Good, with TSX|Limited inside HTML attributes|Good; decorators optional|Written for TypeScript first|Built in; astro check',
+].map((r) => r.split('|'));
+// build step | server step | browser pipeline
+const arch = [
+ 'JSX → JS calls|Render to HTML|State → Component → Virtual DOM → Diff → DOM',
+ 'SFC → render function|Render to HTML|Proxy/ref → Render effect → Virtual DOM → Patch → DOM',
+ '.svelte → DOM code|Render to HTML|$state → Effects → DOM',
+ 'JSX → DOM code|Render to HTML|Signal → Subscribers → DOM',
+ 'JSX → JS calls|Render to HTML|State → Component → Virtual DOM → Diff → DOM',
+ 'No compile step|Your backend sends HTML|Scan directives → Proxy → Effect → DOM',
+ 'Optional TS transform|Labs SSR (optional)|Property → Microtask → render() → Parts → Shadow DOM',
+ 'Template → instructions|Render to HTML|Signal/event → Change detection → Bindings → DOM',
+ '.astro → server module|Render HTML, mark islands|HTML → Hydrate islands only → Each island updates itself',
+].map((a) => a.split('|'));
+---
+<section class="arch">
+  <h2>Architecture comparison</h2>
+  <p>Pick a framework to see its diagram and highlight its column.</p>
+  <div class="tabs">{names.map((n, i) => <button data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}</div>
+  {arch.map(([build, server, run], i) => (
+    <div class="dia" data-i={i} hidden={i !== 0}>
+      <div class="lane"><b>Build</b><span class="node">{build}</span></div>
+      <div class="lane"><b>Server</b><span class="node">{server}</span></div>
+      <div class="lane"><b>Browser</b>{run.split(' → ').map((step, j) => <>{j > 0 && <i>→</i>}<span class="node run">{step}</span></>)}</div>
+      <small>{i === 8 ? 'Static parts ship no framework JavaScript.' : '↺ A user event changes state and the browser flow runs again.'}</small>
+    </div>
+  ))}
+  <div class="scroll"><table>
+    <thead><tr><th>Property</th>{names.map((n, i) => <th data-c={i} class={i === 0 ? 'sel' : ''}>{n}</th>)}</tr></thead>
+    <tbody>{rows.map((r, k) => <tr><th>{props[k]}</th>{r.map((c, i) => <td data-c={i} class={i === 0 ? 'sel' : ''}>{c}</td>)}</tr>)}</tbody>
+  </table></div>
+  <p><small>Summaries of typical setups. This project uses Solid 1.x; Solid 2 differs.</small></p>
+</section>
+
+<script>
+  const root = document.querySelector('.arch')!;
+  root.querySelectorAll<HTMLButtonElement>('.tabs button').forEach((b) => (b.onclick = () => {
+    const i = b.dataset.i;
+    root.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    root.querySelectorAll<HTMLElement>('.dia').forEach((d) => (d.hidden = d.dataset.i !== i));
+    root.querySelectorAll<HTMLElement>('[data-c]').forEach((c) => c.classList.toggle('sel', c.dataset.c === i));
+  }));
+</script>
+
+<style>
+  .arch { margin: 1.5rem 0; }
+  button[aria-pressed=true] { background: var(--accent); color: #fff; }
+  .dia { padding: .5rem 0 1rem; }
+  .lane { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: .7rem; margin-bottom: 8px; border: 1px dashed var(--line); border-radius: 10px; }
+  .lane b { width: 5rem; }
+  .node { padding: .4rem .8rem; border: 2px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .run { border-color: var(--accent); }
+  table { min-width: 1500px; }
+  td { opacity: 1; vertical-align: top; }
+  tbody th { position: sticky; left: 0; background: var(--card); }
+  .sel { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+</style>
