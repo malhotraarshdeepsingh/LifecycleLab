@@ -1,0 +1,93 @@
+---
+import ReactDemo from '../components/react/Demo.jsx';
+import PreactDemo from '../components/preact/Demo.jsx';
+import SolidDemo from '../components/solid/Demo.jsx';
+import VueDemo from '../components/vue/Demo.vue';
+import SvelteDemo from '../components/svelte/Demo.svelte';
+import AngularDemo from '../components/angular/Demo.component';
+import LitDemo from '../components/lit/Demo.astro';
+import AlpineDemo from '../components/alpine/Demo.astro';
+import AstroDemo from '../components/astro/Demo.astro';
+
+// name, how updates work, strength, cost, use it for
+const info = [
+  ['React', 'State change re-runs the component; virtual DOM diff', 'Largest ecosystem', 'Runtime size; effect dependency mistakes', 'Large apps and teams'],
+  ['Vue', 'Proxy reactivity re-renders affected components', 'Gentle learning curve', 'ref/.value and reactivity rules', 'Dashboards, incremental adoption'],
+  ['Svelte', 'Compiler plus signals update the DOM directly', 'Little boilerplate, small output', 'Smaller ecosystem', 'Fast sites, widgets'],
+  ['Solid', 'Component runs once; signals update exact nodes', 'Very fine-grained speed', 'Destructuring props loses reactivity', 'Highly interactive UI'],
+  ['Preact', 'React model with a much smaller runtime', 'Tiny', 'Some React libraries need compat', 'Embeds, size budgets'],
+  ['Alpine', 'Directives in HTML watch reactive data', 'No component build step needed', 'Hard to scale', 'Sprinkles on server HTML'],
+  ['Lit', 'Web component batches property changes', 'Works in any framework', 'Shadow DOM styling and SSR friction', 'Design systems'],
+  ['Angular', 'Change detection; signals in modern code', 'Complete, opinionated toolkit', 'Heavier, more concepts', 'Enterprise apps'],
+  ['Astro', 'No client re-rendering; you script the DOM', 'Ships no JS by default', 'No built-in client state', 'Content sites'],
+];
+const phases = ['init','mount','update','unmount'];
+---
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Lifecycle lab</title></head>
+<body>
+  <h1>Lifecycle lab</h1>
+  <p>Click the count, change the prop, then unmount. The highlighted phases show which hooks fired. Live subscriptions: <b id="live">0</b></p>
+  <main>
+    {info.map(([name, how, pro, con, use], i) => (
+      <section data-fw={name}>
+        <h2>{name}</h2>
+        <ol>{phases.map((p) => <li data-p={p}>{p}</li>)}</ol>
+        <div class="stage">
+          {name === 'React' && <ReactDemo client:load />}
+          {name === 'Vue' && <VueDemo client:load />}
+          {name === 'Svelte' && <SvelteDemo client:load />}
+          {name === 'Solid' && <SolidDemo client:load />}
+          {name === 'Preact' && <PreactDemo client:load />}
+          {name === 'Angular' && <AngularDemo client:load />}
+          {name === 'Alpine' && <AlpineDemo />}
+          {name === 'Lit' && <LitDemo />}
+          {name === 'Astro' && <AstroDemo />}
+        </div>
+        <ul class="log" aria-live="polite"></ul>
+        <p>{how}.</p>
+        <p><b>Strength:</b> {pro}<br /><b>Tradeoff:</b> {con}<br /><b>Use for:</b> {use}</p>
+      </section>
+    ))}
+  </main>
+</body>
+</html>
+
+<script>
+  let seen = 0;
+  function flush() {
+    const all = (window as any).__lc || [];
+    for (; seen < all.length; seen++) {
+      const { fw, phase, hook, live } = all[seen];
+      const card = document.querySelector(`[data-fw="${fw}"]`)!;
+      const lamp = card.querySelector(`[data-p="${phase}"]`)!;
+      lamp.classList.add('on', 'now');
+      setTimeout(() => lamp.classList.remove('now'), 600);
+      const li = document.createElement('li');
+      li.className = phase;
+      li.textContent = `${phase}: ${hook}`;
+      card.querySelector('.log')!.prepend(li);
+      document.getElementById('live')!.textContent = live;
+    }
+  }
+  window.addEventListener('lc', flush);
+  flush();
+</script>
+
+<style is:global>
+  :root { color-scheme: light dark; --init:#7c5cff; --mount:#0a9d6e; --update:#d98a00; --unmount:#d6455d; }
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 1100px; padding: 0 1rem; }
+  main { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  section { border: 1px solid #8886; border-radius: 6px; padding: 1rem; }
+  h2 { margin: 0; }
+  ol { display: flex; list-style: none; padding: 0; gap: 4px; }
+  ol li { flex: 1; text-align: center; border-bottom: 5px solid #8884; font-size: 13px; }
+  [data-p=init], .init { --c: var(--init); } [data-p=mount], .mount { --c: var(--mount); }
+  [data-p=update], .update { --c: var(--update); } [data-p=unmount], .unmount { --c: var(--unmount); }
+  ol li.on { border-color: var(--c); }
+  ol li.now { background: var(--c); color: #fff; }
+  button { margin: 0 4px 4px 0; padding: 4px 10px; font: inherit; cursor: pointer; }
+  .stage { min-height: 5rem; }
+  .log { height: 9rem; overflow: auto; padding: 0; list-style: none; font-size: 13px; }
+  .log li { border-left: 4px solid var(--c); padding-left: 6px; margin-bottom: 2px; }
+</style>

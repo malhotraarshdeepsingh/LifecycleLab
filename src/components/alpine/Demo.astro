@@ -1,0 +1,7 @@
+<div x-data="{ show: true, step: 1 }">
+  <template x-if="show">
+    <button x-data="child" @click="count += step" x-text="`Count ${count} (+${step})`"></button>
+  </template>
+  <button @click="step++">Change prop</button>
+  <button @click="show = !show" x-text="show ? 'Unmount' : 'Mount'"></button>
+</div>

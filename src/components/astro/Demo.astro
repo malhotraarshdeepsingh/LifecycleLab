@@ -1,0 +1,38 @@
+---
+// Runs at build/request time only. Nothing here exists in the browser.
+---
+<lc-astro><div><span class="slot"></span>
+  <button data-a="prop">Change prop</button><button data-a="toggle">Unmount</button></div></lc-astro>
+
+<script>
+  import { log, subscribe } from '../../lib/lifecycle';
+  class Child extends HTMLElement {
+    count = 0; step = 1; stop = () => {}; button = document.createElement('button');
+    constructor() { super(); log('Astro', 'init', 'constructor (web platform)'); }
+    connectedCallback() {
+      this.button.onclick = () => { this.count += this.step; this.draw(); log('Astro', 'update', 'manual DOM write'); };
+      this.append(this.button); this.draw();
+      log('Astro', 'mount', 'connectedCallback'); this.stop = subscribe('Astro');
+    }
+    draw() { this.button.textContent = `Count ${this.count} (+${this.step})`; }
+    disconnectedCallback() { this.stop(); }
+  }
+  customElements.define('lc-astro-child', Child);
+  customElements.define('lc-astro', class extends HTMLElement {
+    connectedCallback() {
+      const slot = this.querySelector('.slot')!;
+      let child: Child | null = new Child(), step = 1;
+      slot.append(child);
+      this.querySelector<HTMLElement>('[data-a=prop]')!.onclick = () => {
+        step++;
+        if (child) { child.step = step; child.draw(); log('Astro', 'update', 'property set by hand'); }
+      };
+      const t = this.querySelector<HTMLElement>('[data-a=toggle]')!;
+      t.onclick = () => {
+        if (child) { child.remove(); child = null; }
+        else { child = new Child(); child.step = step; slot.append(child); }
+        t.textContent = child ? 'Unmount' : 'Mount';
+      };
+    }
+  });
+</script>

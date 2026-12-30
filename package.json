@@ -1,0 +1,6 @@
+{"name":"lifecycle-lab","type":"module","private":true,
+"scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},
+"dependencies":{"astro":"^7.5.4","@astrojs/react":"^7.1.11","@astrojs/preact":"^6.1.7","@astrojs/solid-js":"^7.1.6","@astrojs/vue":"^7.1.7","@astrojs/svelte":"^9.1.7","@astrojs/alpinejs":"^1.0.0","@analogjs/astro-angular":"^3.2.1",
+"react":"^19.3.1","react-dom":"^19.3.1","preact":"^10.27.0","solid-js":"^1.9.13","vue":"^3.5.48","svelte":"^5.63.0","alpinejs":"^3.17.6","lit":"^3.3.3",
+"@angular/core":"^22.3.0","@angular/common":"^22.3.0","@angular/compiler":"^22.3.0","@angular/platform-browser":"^22.3.0","@angular/platform-server":"^22.3.0","@angular/animations":"^22.3.0","rxjs":"^7.8.0","tslib":"^2.8.0"},
+"devDependencies":{"@angular/build":"^22.3.0","@angular/compiler-cli":"^22.3.0","typescript":"~6.0.0"}}
