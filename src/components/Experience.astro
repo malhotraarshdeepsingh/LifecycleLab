@@ -13,29 +13,11 @@ const rows = [
  'Flexible; needs team conventions|Flexible with clear defaults|Simple; set conventions as you grow|Flexible; learn reactivity rules|Like React|Best kept small|Good for design systems|Opinionated and consistent|Best for content sites',
  'Vite, React Compiler|Vite, create-vue|Vite, Svelte compiler|Vite, JSX compiler|Vite, create-preact|Script tag or bundler|Vite or any bundler|Angular CLI (esbuild, Vite)|Astro CLI (Vite)',
 ].map((r) => r.split('|'));
-const code = [
- `const [count, setCount] = useState(0);\nreturn <button onClick={() => setCount(count + 1)}>{count}</button>;`,
- `<script setup>\nimport { ref } from 'vue';\nconst count = ref(0);\n</script>\n<template><button @click="count++">{{ count }}</button></template>`,
- `<script>\n  let count = $state(0);\n</script>\n<button onclick={() => count++}>{count}</button>`,
- `const [count, setCount] = createSignal(0);\nreturn <button onClick={() => setCount(count() + 1)}>{count()}</button>;`,
- `const [count, setCount] = useState(0);\nreturn <button onClick={() => setCount(count + 1)}>{count}</button>;`,
- `<button x-data="{ count: 0 }" @click="count++" x-text="count"></button>`,
- `class Counter extends LitElement {\n  static properties = { count: {} };\n  constructor() { super(); this.count = 0; }\n  render() { return html\`<button @click=\${() => this.count++}>\${this.count}</button>\`; }\n}\ncustomElements.define('my-counter', Counter);`,
- `@Component({\n  selector: 'my-counter',\n  template: '<button (click)="count.set(count() + 1)">{{ count() }}</button>',\n})\nexport class Counter { count = signal(0); }`,
- `<button id="c">0</button>\n<script>\n  const b = document.querySelector('#c');\n  b.onclick = () => (b.textContent = Number(b.textContent) + 1);\n</script>`,
-];
 ---
 <section class="dx">
   <h2>Developer experience</h2>
-  <p>The same counter in each framework (core lines, imports mostly omitted). Ratings below are judgement calls, not measurements.</p>
-  <div>{names.map((n, i) => <button data-i={i}>{n}</button>)}</div>
-  {code.map((c, i) => <pre data-code={i} hidden={i > 0}><code>{c}</code></pre>)}
+  <p>For code, see Lifecycle. Ratings below are judgement calls, not measurements.</p>
   <div class="scroll"><table class="wide"><tr><th>Category</th>{names.map((n) => <th>{n}</th>)}</tr>
     {rows.map((r, k) => <tr><th>{cats[k]}</th>{r.map((c) => <td>{c}</td>)}</tr>)}</table></div>
 </section>
-<script>
-  const root = document.querySelector('.dx')!;
-  root.querySelectorAll('button').forEach((b) => (b.onclick = () =>
-    root.querySelectorAll<HTMLElement>('pre').forEach((p) => (p.hidden = p.dataset.code !== b.dataset.i))));
-</script>
 <style is:global>.dx, .eco, .rec, .com { margin: 1.5rem 0; } table.wide { min-width: 1200px; }</style>

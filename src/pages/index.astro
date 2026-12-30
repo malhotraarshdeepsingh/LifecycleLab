@@ -1,4 +1,5 @@
 ---
+import Verdict from '../components/Verdict.astro';
 import Community from '../components/Community.astro';
 import Recommend from '../components/Recommend.astro';
 import Ecosystem from '../components/Ecosystem.astro';
@@ -34,17 +35,10 @@ const phases = ['init','mount','update','unmount'];
 <html lang="en">
 <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Lifecycle lab</title></head>
 <body>
-  <header><h1>Lifecycle lab</h1>
-  <p>Click the count, change the prop, then unmount. The highlighted phases show which hooks fired. Live subscriptions: <b id="live">0</b></p></header>
-  <Explainer />
-  <Architecture />
-  <Lifecycle />
-  <Performance />
-  <Experience />
-  <Ecosystem />
-  <Recommend />
-  <Community />
-  <h2>Try it live</h2>
+  <header><h1>Lifecycle lab</h1><p>Nine frameworks, one component: see how they differ, measure them, choose with confidence.</p>
+  <p>Click the count, change the prop, then unmount. The highlighted phases show which hooks fired. Live subscriptions: <b id="subs">0</b></p></header>
+  <nav><a href="#live">Try it</a><a href="#updates">Updates</a><a href="#lifecycle">Lifecycle</a><a href="#architecture">Architecture</a><a href="#performance">Performance</a><a href="#experience">Experience</a><a href="#ecosystem">Ecosystem</a><a href="#choose">Choose</a><a href="#verdict">Verdict</a></nav>
+  <div id="live"><h2>Try it live</h2>
   <main>
     {info.map(([name, how, pro, con, use], i) => (
       <section data-fw={name}>
@@ -63,11 +57,19 @@ const phases = ['init','mount','update','unmount'];
         </div>
         <ul class="log" aria-live="polite"></ul>
         <p>{how}.</p>
-        <p><b>Strength:</b> {pro}<br /><b>Tradeoff:</b> {con}<br /><b>Use for:</b> {use}</p>
       </section>
     ))}
-  </main>
-</body>
+  </main></div>
+  <div id="updates"><Explainer /></div>
+  <div id="lifecycle"><Lifecycle /></div>
+  <div id="architecture"><Architecture /></div>
+  <div id="performance"><Performance /></div>
+  <div id="experience"><Experience /></div>
+  <div id="ecosystem"><details><summary>Integration matrix</summary><Ecosystem /></details>
+  <details><summary>Community and adoption figures</summary><Community /></details></div>
+  <div id="choose"><Recommend /></div>
+  <div id="verdict"><Verdict /></div>
+  </body>
 </html>
 
 <script>
@@ -84,7 +86,7 @@ const phases = ['init','mount','update','unmount'];
       li.className = phase;
       li.textContent = `${phase}: ${hook}`;
       card.querySelector('.log')!.prepend(li);
-      document.getElementById('live')!.textContent = live;
+      document.getElementById('subs')!.textContent = live;
     }
   }
   window.addEventListener('lc', flush);
@@ -128,4 +130,13 @@ const phases = ['init','mount','update','unmount'];
   .stage { min-height: 5.5rem; padding: .8rem; border: 1px dashed var(--line); border-radius: 10px; }
   .log { height: 9rem; overflow: auto; padding: 0; list-style: none; font-size: 13px; }
   .log li { border-left: 4px solid var(--c); padding-left: 6px; margin-bottom: 3px; }
+ html { scroll-behavior: smooth; }
+  nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; overflow-x: auto; padding: .6rem 0; margin: .5rem 0; background: var(--bg); }
+  nav a { white-space: nowrap; padding: 5px 12px; border-radius: 99px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: var(--card); }
+  nav a:hover, nav a:focus-visible { background: var(--accent); color: #fff; }
+  [id] { scroll-margin-top: 4rem; }
+  #live, #updates, #lifecycle, #architecture, #performance, #experience, #ecosystem, #choose, #verdict { margin-bottom: 2.5rem; }
+  h2 { font-size: 1.6rem; letter-spacing: -.01em; }
+  summary { cursor: pointer; font-weight: 700; font-size: 1.2rem; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: .6rem; }
+  tbody tr:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 </style>

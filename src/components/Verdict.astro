@@ -1,0 +1,38 @@
+---
+import r from '../data/results.json';
+const list = [
+ ['React','The ecosystem default','Hiring and libraries matter most','Download size is critical','#149eca'],
+ ['Vue','The balanced choice','You want clear defaults and templates','Your team is committed to JSX','#42b883'],
+ ['Svelte','The concise compiler','You want little boilerplate','You need the widest library choice','#ff3e00'],
+ ['Solid','The precision updater','UI changes often and speed matters','Your team expects React behaviour','#446b9e'],
+ ['Preact','The small React','You want the React model in less code','You rely on libraries that compat cannot run','#673ab8'],
+ ['Alpine','The light touch','Server HTML needs small interactions','State is complex or shared widely','#5aa9bd'],
+ ['Lit','The portable component','Components must work across stacks','You want a full application framework','#324fff'],
+ ['Angular','The complete toolkit','Large teams want one structured way','The project is small','#dd0031'],
+ ['Astro','The content specialist','Pages are mostly content','The whole page is a stateful app','#ff5d01'],
+];
+const js = (n: string) => (r.results as any[]).find((x) => x.name === n)?.js;
+---
+<section class="verdict">
+  <h2>The bottom line</h2>
+  <p>There is no single winner. Each one makes a different trade between ecosystem, simplicity, structure and what the browser must download.</p>
+  <div class="cards">{list.map(([n, title, yes, no, colour]) => (
+    <article style={`--fw:${colour}`}>
+      <h3>{n}</h3><p class="tag">{title}</p>
+      <p><b>Choose it when</b><br />{yes}.</p>
+      <p><b>Think twice if</b><br />{no}.</p>
+      {js(n) != null && <p class="num"><strong>{js(n)}</strong> KB JavaScript in our counter test</p>}
+    </article>))}
+  </div>
+  <p class="close">Start from your users and your team, build one small slice, measure it, then decide.</p>
+</section>
+<style>
+  .verdict { background: linear-gradient(150deg,#15173a,#32206b); color: #fff; border: 0; padding: 2rem 1.5rem; }
+  h2 { font-size: 2.2rem; }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(280px,100%), 1fr)); }
+  article { background: #ffffff12; border-top: 4px solid var(--fw); border-radius: 12px; padding: 1rem 1.2rem; }
+  h3 { margin: 0; font-size: 1.4rem; }
+  .tag { margin: 0; opacity: .75; }
+  .num strong { font-size: 1.6rem; }
+  .close { text-align: center; font-size: 1.3rem; font-weight: 600; margin: 2rem auto 0; max-width: 34rem; }
+</style>

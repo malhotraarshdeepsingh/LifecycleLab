@@ -6,7 +6,7 @@ const keys = Object.keys(r.metrics);
   <h2>Performance: measured</h2>
   {r.results.length === 0 ? <p>No results yet. Run <code>npm run bench</code>.</p> : <>
     <p>Median of {r.runs} runs, one small component per page. {r.env}. Lower is better.</p>
-    <label>Metric <select>{keys.map((k) => <option value={k}>{r.metrics[k as keyof typeof r.metrics]}</option>)}</select></label>
+    <label>Metric <select>{keys.map((k) => <option value={k} selected={k === 'js'}>{r.metrics[k as keyof typeof r.metrics]}</option>)}</select></label>
     <div class="bars"></div>
     <div class="scroll"><table><tr><th>Framework</th>{Object.values(r.metrics).map((m) => <th>{m}</th>)}</tr>
       {r.results.map((x: any) => <tr><th>{x.name}</th>{keys.map((k) => <td>{x[k] ?? 'n/a'}</td>)}</tr>)}</table></div>
